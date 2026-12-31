@@ -1,0 +1,8 @@
+package dev.kalebers.traces;
+import org.springframework.http.MediaType; import org.springframework.stereotype.Service; import org.springframework.web.client.RestClient; import java.util.List; import java.util.Map;
+@Service public class GeminiSreAnalystService {
+  private final RestClient client=RestClient.create("https://generativelanguage.googleapis.com"); private final String apiKey=System.getenv("GEMINI_API_KEY");
+  private String call(String prompt,String fallback){if(apiKey==null||apiKey.isBlank())return fallback;try{var r=client.post().uri("/v1beta/models/gemini-2.5-flash:generateContent?key={key}",apiKey).contentType(MediaType.APPLICATION_JSON).body(Map.of("contents",List.of(Map.of("parts",List.of(Map.of("text",prompt)))))).retrieve().body(Map.class);return String.valueOf(((Map)((List)((Map)((List)r.get("candidates")).get(0)).get("content")).get(0)).get("text"));}catch(Exception ignored){return fallback;}}
+  public String postMortem(String month,List<TelemetrySpan> spans){return call("Write a humorous but insightful privacy-safe SRE post-mortem for "+month+" with "+spans.size()+" abstract spans.","Incident report for %s: context-switching briefly became the primary dependency. Root cause: ambitious parallel fan-out across research, delivery, OSS, and hobbies. Action: preserve one protected deep-work block. Status: humorously stable.".formatted(month));}
+  public String ask(String question,List<TelemetrySpan> spans){return call("Answer this privacy-safe question about personal 2026 telemetry: "+question+". Span count="+spans.size(),"Ask My 2026 / cached SRE answer: '%s' maps to %d observable spans. The strongest signal is steady cross-domain iteration with a mid-year research drift spike.".formatted(question,spans.size()));}
+}

@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${SNOWFLAKE_URL}
+    username: ${SNOWFLAKE_USER}
+    password: ${SNOWFLAKE_PASSWORD}
+    driver-class-name: net.snowflake.client.jdbc.SnowflakeDriver
+    hikari:
+      data-source-properties:
+        warehouse: ${SNOWFLAKE_WAREHOUSE}
+        database: ${SNOWFLAKE_DB}
+        schema: ${SNOWFLAKE_SCHEMA}
